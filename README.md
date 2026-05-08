@@ -2,8 +2,8 @@
 
 **Repo upstream:** https://github.com/MemPalace/mempalace
 **Versão estável atual:** 3.2.0 | Dev: 3.3.0 (`develop`)
-**Análise iniciada:** 2026-04-08 | **Sprint 1 fechado:** 2026-04-17 | **Última atualização:** 2026-04-17
-**Status:** ✅ Sprint 2 em andamento — MPL-2.6 Done · MPL-2.1 Done · Próxima: MPL-2.2
+**Análise iniciada:** 2026-04-08 | **EPIC fechado:** 2026-04-17 | **Última atualização:** 2026-05-07
+**Status:** ✅ EPIC-MPL-001 COMPLETO — 4 sprints, 15 stories Done, 3 projetos com staging validado
 
 ---
 
@@ -53,18 +53,27 @@ mempalace-analysis/
 
 ---
 
-## Decisão: ✅ GO para Sprint 2
+## Resultado final
 
-| Item | Status |
-|------|--------|
-| Install WSL nativo | ✅ Mempalace 3.2.0, sem erros |
+| Sprint | Stories | Status |
+|--------|---------|--------|
+| Sprint 1 (POC) | MPL-1.0a, 1.1, 1.2 | ✅ Done |
+| Sprint 2 (AIOS Core) | MPL-2.1, 2.2, 2.3, 2.4, 2.5, 2.6 | ✅ Done |
+| Sprint 3 (Projetos) | MPL-3.1, 3.2, 3.3, 3.4 | ✅ Done |
+| Sprint 4 (Produto) | MPL-4.1, 4.2, 4.3 | ✅ Done |
+
+### Métricas chave
+
+| Métrica | Valor |
+|---------|-------|
+| Install WSL nativo | ✅ MemPalace 3.2.0, sem erros |
 | Upstream health | ✅ 47k stars, 13 contribs, 1 commit/dia |
 | Mining completo | ✅ 487 arquivos, 9.185 drawers, 37 rooms, 72MB |
 | Recall 13 queries | ✅ 12/13 (92%) — threshold ≥10/13 superado |
 | PT-BR recall | ✅ Scores 0.404 e 0.303 no top-1 |
-| Hooks instalados | ✅ Stop + PreCompact no AIOS settings.local.json |
-| Python path | ✅ Venv usado por padrão nos hooks |
-| Sprint 1 gate | ✅ Fechado — MPL-1.1 Done, MPL-1.2 Done |
+| Testes | ✅ KIA 5/5, Oasis 5/5, memory_layer 25/25 |
+| Palaces criados | 5 (produção, scalper, $100M, corporate-os, kia-test) |
+| Total drawers | 1.081+ em produção |
 
 ---
 
@@ -80,8 +89,20 @@ Ver detalhes: `bmad/github-validation-report.md`
 
 ---
 
-## Como continuar
+## Para ativar em produção
 
-Ler em ordem: `docs/HANDOFF.md` → `bmad/poc-results-mpl-1.1.md` → `bmad/github-validation-report.md`
+```bash
+# kia-v2/.env
+MEMPALACE_ENABLED=true
 
-Próxima ação concreta: `PROMPT-CLAUDE-CONTINUAR-SERVICO.md`
+# oasis-outbound/backend/.env
+MEMPALACE_ENABLED=true
+MEMPALACE_OASIS_PALACE=~/.mempalace/palace-oasis
+```
+
+## Referências
+
+- Repo upstream: `https://github.com/MemPalace/mempalace`
+- Fork: `https://github.com/sttanbie/mempalace-fork` (branch `sttan-main`)
+- memory_layer package: `MyAIOS/packages/memory_layer/`
+- Docs oficiais: `https://mempalaceofficial.com`
